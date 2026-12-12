@@ -16,6 +16,7 @@ struct RemoteView: View {
     @StateObject private var tv = TVConnection()
     @StateObject private var discovery = TVDiscovery()
     @StateObject private var bluetooth = BluetoothBackup()
+    @StateObject private var volumeKeys = VolumeButtons()
     @Environment(\.scenePhase) private var scenePhase
     @State private var keyboard = false
     @State private var settings = false
@@ -101,6 +102,7 @@ struct RemoteView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background(background.ignoresSafeArea())
+        .background(VolumeViewHost(view: volumeKeys.volumeView).frame(width: 1, height: 1))
         .foregroundStyle(ink).buttonStyle(.plain)
         .tint(neon)
         .preferredColorScheme(.dark)
@@ -160,6 +162,8 @@ struct RemoteView: View {
         }
         .onAppear {
             discovery.start()
+            volumeKeys.onPress = { up in command(up ? .volumeUp : .volumeDown) }
+            volumeKeys.start()
             if tv.host.isEmpty { settings = true } else { tv.connect() }
         }
         .onReceive(discovery.$devices) { devices in
@@ -172,11 +176,12 @@ struct RemoteView: View {
         }
         .onChange(of: tv.waitingForPIN) { _, waiting in if waiting { settings = true } }
         .onChange(of: scenePhase) { _, phase in
+            if phase == .active { volumeKeys.start() }
             if phase == .active && wasBackgrounded {
                 wasBackgrounded = false
                 if !tv.host.isEmpty { tv.connect() }
             }
-            if phase == .background { wasBackgrounded = true; tv.suspend() }
+            if phase == .background { wasBackgrounded = true; tv.suspend(); volumeKeys.stop() }
         }
     }
 

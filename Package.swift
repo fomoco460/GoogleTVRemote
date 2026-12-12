@@ -10,7 +10,7 @@ let package = Package(
             name: "GoogleTVRemote",
             path: ".",
             exclude: ["Tests", "README.md", "LOCAL-BUILD.md", "project.yml", "xtool.yml", "Support", "Assets.xcassets", "Widget"],
-            sources: ["RemoteApp.swift", "TVConnection.swift", "BluetoothBackup.swift", "Identity.swift", "Wire.swift"],
+            sources: ["RemoteApp.swift", "TVConnection.swift", "BluetoothBackup.swift", "Identity.swift", "Wire.swift", "VolumeButtons.swift"],
             swiftSettings: [.define("XTOOL_BUILD")]
         )
     ],

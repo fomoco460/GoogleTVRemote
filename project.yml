@@ -19,6 +19,7 @@ targets:
       - BluetoothBackup.swift
       - Identity.swift
       - Wire.swift
+      - VolumeButtons.swift
       - Assets.xcassets
     info:
       path: Generated/Info.plist
